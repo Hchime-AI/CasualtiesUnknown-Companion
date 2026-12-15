@@ -1050,9 +1050,10 @@ public class NativeHudController : MonoBehaviour
 		{
 			ToggleApi();
 		}
-		if (Input.GetKeyDown((KeyCode)116) && (Object)(object)CompanionHost.Instance != (Object)null && CompanionHost.Instance.HasBody)
+		bool chatInputOpen = (Object)(object)inputGo != (Object)null && inputGo.activeSelf;
+		if (!chatInputOpen && !InputGuard.Capturing && !NativePanel.IsOpen && GUIUtility.keyboardControl == 0 && Input.GetKeyDown((KeyCode)116) && (Object)(object)CompanionHost.Instance != (Object)null && CompanionHost.Instance.HasBody)
 		{
-			ToggleInput();
+			SetInputOpen(open: true);
 		}
 		if ((Object)(object)inputGo != (Object)null && inputGo.activeSelf && (Input.GetKeyDown((KeyCode)13) || Input.GetKeyDown((KeyCode)271)))
 		{

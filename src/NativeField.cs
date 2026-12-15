@@ -29,6 +29,8 @@ public class NativeField : MonoBehaviour
 
 	private string buffer = "";
 
+	private int skipInputFrame = -1;
+
 	public float GrowHeight = 40f;
 
 	public bool autoGrow;
@@ -166,7 +168,7 @@ public class NativeField : MonoBehaviour
 		}
 		bool flag = false;
 		string text = buffer ?? "";
-		string inputString = Input.inputString;
+		string inputString = (Time.frameCount == skipInputFrame) ? "" : Input.inputString;
 		if (!string.IsNullOrEmpty(inputString))
 		{
 			string text2 = inputString;
@@ -344,6 +346,7 @@ public class NativeField : MonoBehaviour
 	public void Focus()
 	{
 		focused = true;
+		skipInputFrame = Time.frameCount;
 		InputGuard.Set(on: true);
 		if ((Object)(object)caret != (Object)null)
 		{

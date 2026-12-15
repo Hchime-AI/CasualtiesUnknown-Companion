@@ -1,58 +1,69 @@
-# Casualties: Unknown · Companion Mod (CUCompanion) v2.2
+# Casualties: Unknown · Companion Mod (CUCompanion) v2.2.1
 
-> Provides LLM-talk narrative integration API, companions, and custom UI for Casualties: Unknown (未知伤亡).
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.2-brightgreen.svg)](release/CUCompanionV2.2.zip)
+A BepInEx / Harmony mod for *Casualties: Unknown* that adds a companion system, custom HUD controls, and configurable LLM dialogue support.
 
----
-
-## ✦ v2.2 Statement / 版本特别声明
-
-**中文声明**：
-早期测试中，试图用一个合理的方式给会说话的Expie重来一次的机会，但在正式发布时忽略了该功能一部分提示词未做删改和修改窗口，现在这部分被基本剔除了，仅留下了中性化的表达方式和机制，现在如果想用该LLM生成任何无限制内容，需要自己配置，mod本身不会提供任何露骨内容，另外一提默认语言已改为英文，感谢使用。
-
-**English Notice**:
-During early testing, we attempted to use an in-universe mechanism to give the talking Expie companion a second chance at survival. However, in the initial releases, a portion of the internal prompt leftovers for this feature was overlooked without an editable configuration window. In version 2.2, all explicit prompt leftovers have been thoroughly cleaned up, leaving only neutral in-universe physiological recovery mechanics and blurred expressions. The mod itself does not provide any explicit or NSFW content out of the box. If you wish to use your LLM for unrestricted generation, please configure the custom prompt fields yourself. Additionally, the default language has now been switched to English. Thank you for your support!
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/badge/Release-v2.2.1-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
 
 ---
 
-## ✦ Overview / 概述
+## Notice (v2.2+)
+
+During early testing, an experimental survival/recovery mechanism left behind uneditable internal prompt text in the first releases. Since v2.2, those explicit prompt leftovers have been removed, leaving only neutral in-universe recovery mechanics. The mod itself ships without explicit or NSFW content; if you want custom behavior from your LLM, configure your own prompts in the in-game settings. The default UI language is English.
+
+---
+
+## What Changed in v2.2.1
+
+- **Fixed `T` key conflict while typing**: Pressing `T` while typing in the chat input box (especially on English keyboard layouts) no longer closes the input window or gets blocked by `InputGuard` passthrough, and opening the input box with `T` no longer inserts a stray `t` character on the opening frame. Use `Esc` to close the chat box without sending, or `Enter` to send.
+- **Project maintenance**: Added MIT `LICENSE`, configurable `GameDir` MSBuild fallback, `CONTRIBUTING.md`, `SECURITY.md`, and issue templates.
+
+---
+
+## Overview
 
 - **Nexus Mods**: [https://www.nexusmods.com/scavprototype/mods/1069](https://www.nexusmods.com/scavprototype/mods/1069)
-- Provides LLM-talk narrative integration API and custom UI for *Casualties: Unknown* (未知伤亡).
+- **GitHub Releases**: [https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
+
+### Features
+
+- **LLM Companion Dialogue**: Connect any OpenAI-compatible LLM endpoint (OpenAI, DeepSeek, Claude proxies, local models, etc.) with real-time typewriter bubbles and conversation history.
+- **8-Language UI**: English (default), Simplified Chinese, Traditional Chinese, Japanese, Russian, Korean, German, and Vietnamese.
+- **Editable Prompt Settings**: System prompts, rules, and formatting templates can all be adjusted from the settings panel.
+- **Companion Behaviors**: Companion following, sensory awareness, and carry/rescue mechanics.
 
 ---
 
-## ✦ Key Features / 核心特性
+## Installation
 
-- **LLM-Powered Companion Dialogue**: Connect your favorite LLM API (DeepSeek, OpenAI, Claude, etc.) to give your companion an authentic in-character voice. Features real-time typewriter dialogue.
-- **8-Language Seamless Interface**: Fully localized in English (default), 简体中文, 繁體中文, 日本語, Русский, 한국어, Deutsch, and Tiếng Việt.
-- **Configurable Prompt Architecture**: All prompt foundations, base rules, output formats, and intimate recovery instructions are fully editable and user-controlled.
-- **Dual Companion System & Neural AI**: Cooperative companion support with platformer sensory navigation and body carry/rescue mechanics.
-
----
-
-## ✦ Installation / 安装说明
-
-1. Ensure **BepInEx 5** is installed in your *Casualties: Unknown* game directory.
-2. Download **`CUCompanionV2.2.zip`** from the `release/` directory or releases page.
-3. Unpack and copy **`CUCompanion.dll`** into your `Casualties Unknown/BepInEx/plugins/CUCompanion/` folder.
-4. Launch the game. Press **`F4`** in-game to configure your LLM API settings and persona.
+1. Install **BepInEx 5** in your *Casualties: Unknown* game folder.
+2. Download the latest release zip from [Releases](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases) (or `release/`).
+3. Extract and copy **`CUCompanion.dll`** into `Casualties Unknown/BepInEx/plugins/CUCompanion/`.
+4. Launch the game:
+   - Press **`T`** to open the chat input (`Enter` to send, `Esc` to cancel).
+   - Press **`F4`** to open settings and configure your LLM API endpoint and persona.
 
 ---
 
-## ✦ Project Creators & Credits / 制作团队与致谢
+## Building from Source
 
-There's still a lot of room to improve this mod, but due to work and real life, I don't have time to maintain it. This concept is completely open to the community—anyone is welcome to improve, take over, or build upon it.
+Requires the .NET SDK (targeting `net48`) and assemblies from a local *Casualties: Unknown* + BepInEx 5 installation:
 
-- **Creator 1**: Hchime-ai
-- **Creator 2**: meowgreen
-- **Creator 3**: 小褐XHchime-ai
-- **Development Tooling**: Codex-type tools
+```powershell
+dotnet build CUCompanion.csproj -c Release -p:GameDir="D:\STEAM\steamapps\common\Casualties Unknown"
+```
 
-### Official Links & Community:
-- **Patreon (Creator Support)**: [https://www.patreon.com/cw/MeowgreenXiaoLu67](https://www.patreon.com/cw/MeowgreenXiaoLu67)
-- **Developer GitHub**: [https://github.com/Hchime-AI](https://github.com/Hchime-AI)
-- **Developer X (Twitter)**: [https://x.com/Lgreen_mie67](https://x.com/Lgreen_mie67)
-- **Developer YouTube**: [https://www.youtube.com/@Hchime-ai](https://www.youtube.com/@Hchime-ai)
-- **Developer Discord**: [https://discord.gg/4F7cYhKpex](https://discord.gg/4F7cYhKpex)
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+---
+
+## Credits & Links
+
+This project is open for community contributions and forks under the MIT License.
+
+- **Creators**: Hchime-ai, meowgreen, 小褐XHchime-ai
+- **Patreon**: [https://www.patreon.com/cw/MeowgreenXiaoLu67](https://www.patreon.com/cw/MeowgreenXiaoLu67)
+- **GitHub**: [https://github.com/Hchime-AI](https://github.com/Hchime-AI)
+- **X (Twitter)**: [https://x.com/Lgreen_mie67](https://x.com/Lgreen_mie67)
+- **YouTube**: [https://www.youtube.com/@Hchime-ai](https://www.youtube.com/@Hchime-ai)
+- **Discord**: [https://discord.gg/4F7cYhKpex](https://discord.gg/4F7cYhKpex)

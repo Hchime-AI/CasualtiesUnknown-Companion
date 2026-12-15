@@ -308,12 +308,11 @@ public static class InputGuard
 
 	static InputGuard()
 	{
-		Passthrough = new KeyCode[11]
+		Passthrough = new KeyCode[10]
 		{
 			KeyCode.Return,
 			KeyCode.KeypadEnter,
 			KeyCode.Backspace,
-			KeyCode.T,
 			KeyCode.F4,
 			KeyCode.F6,
 			KeyCode.F8,
