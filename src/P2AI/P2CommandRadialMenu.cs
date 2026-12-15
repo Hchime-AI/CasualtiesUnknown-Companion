@@ -218,8 +218,9 @@ namespace CUCompanion.P2AI
 				if (clonedRadialObj == null) return;
 			}
 
-			// 2. 键盘 4 键触发与 ESC 退出响应
-			if (Input.GetKeyDown(KeyCode.Alpha4))
+			// 2. 键盘轮盘热键触发与 ESC 退出响应
+			int radialKey = (CompanionPlugin.Cfg != null) ? CompanionPlugin.Cfg.keyRadial : (int)KeyCode.Alpha4;
+			if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(radialKey))
 			{
 				ToggleMenu();
 			}

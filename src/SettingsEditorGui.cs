@@ -69,7 +69,11 @@ public class SettingsEditorGui : MonoBehaviour
 
 	private Vector2 scrollUiSettings;
 
+	private Vector2 scrollKeybinds;
+
 	private Vector2 scrollApi;
+
+	private string capturingKeyId;
 
 	private float contentH = 600f;
 
@@ -131,9 +135,10 @@ public class SettingsEditorGui : MonoBehaviour
 		"【角色图鉴】"
 	};
 
-	private static readonly string[] SubTabsUi = new string[2]
+	private static readonly string[] SubTabsUi = new string[3]
 	{
 		"【界面设置】",
+		"【按键设置】",
 		"【语言】"
 	};
 
@@ -196,7 +201,8 @@ public class SettingsEditorGui : MonoBehaviour
 				}
 			}
 		}
-		if (Input.GetKeyDown((KeyCode)285) && !InGame())
+		int settingsKey = (CompanionPlugin.Cfg != null) ? CompanionPlugin.Cfg.keySettings : 285;
+		if (string.IsNullOrEmpty(capturingKeyId) && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(settingsKey) && !InGame())
 		{
 			open = !open;
 			if (open)
@@ -305,6 +311,7 @@ public class SettingsEditorGui : MonoBehaviour
 		InitStyles();
 		if (!open)
 		{
+			capturingKeyId = null;
 			MenuBlocker.Require("settings", false);
 			MenuBlocker.Sync();
 			if (GUI.Button(new Rect(12f, 12f, 132f, 34f), Lang.T("openMenu"), styleBtn))
@@ -313,6 +320,7 @@ public class SettingsEditorGui : MonoBehaviour
 			}
 			return;
 		}
+		HandleKeyCapture();
 		MenuBlocker.Require("settings", true);
 		MenuBlocker.Sync();
 		MenuBlocker.Paint();
@@ -1069,6 +1077,9 @@ public class SettingsEditorGui : MonoBehaviour
 				DrawUi();
 				break;
 			case 1:
+				DrawKeybinds();
+				break;
+			case 2:
 				DrawLanguage();
 				break;
 		}
@@ -1113,6 +1124,128 @@ public class SettingsEditorGui : MonoBehaviour
 			GUILayout.Label(apiMsg, styleSmall);
 			GUILayout.EndHorizontal();
 		}
+	}
+
+	private void DrawKeybinds()
+	{
+		ModConfig cfg = CompanionPlugin.Cfg;
+		if (cfg == null)
+		{
+			return;
+		}
+		scrollKeybinds = GUILayout.BeginScrollView(scrollKeybinds, GUILayout.Height(ScrollHWithSub));
+		GenHead(Loc.T("快捷键设置"));
+		GUILayout.Label(Loc.T("点击「修改」后按下任意键即可重新绑定（Esc 取消，点击「清除」可禁用该快捷键）。聊天输入框打开时打字不会触发这些按键。"), styleSmall);
+		GUILayout.Space(6f);
+
+		cfg.keyChat = DrawKeyRow("keyChat", Loc.T("打开聊天输入框"), Loc.T("默认 T。聊天框打开后可正常输入字母 t，按 Esc 关闭、Enter 发送。"), cfg.keyChat);
+		cfg.keyHistory = DrawKeyRow("keyHistory", Loc.T("切换历史对话面板"), Loc.T("默认 F8。"), cfg.keyHistory);
+		cfg.keyPanel = DrawKeyRow("keyPanel", Loc.T("切换同伴信息面板"), Loc.T("默认 F7。"), cfg.keyPanel);
+		cfg.keyApi = DrawKeyRow("keyApi", Loc.T("切换 API 状态小窗"), Loc.T("默认 F10。"), cfg.keyApi);
+		cfg.keySettings = DrawKeyRow("keySettings", Loc.T("打开/关闭模组设置界面"), Loc.T("默认 F4（主菜单界面生效）。"), cfg.keySettings);
+		cfg.dualSwitchKey = DrawKeyRow("dualSwitchKey", Loc.T("双人模式：切换操控角色"), Loc.T("默认 298（亦支持 Alt/Ctrl/Shift 组合操作）。"), cfg.dualSwitchKey);
+		cfg.keyRadial = DrawKeyRow("keyRadial", Loc.T("双人模式：P2 指令轮盘"), Loc.T("默认 4（Alpha4）。"), cfg.keyRadial);
+
+		GUILayout.EndScrollView();
+		GUILayout.Space(8f);
+		GUILayout.BeginHorizontal();
+		if (GUILayout.Button(Loc.T("保存到配置文件"), styleBtn, GUILayout.Width(150f), GUILayout.Height(30f)))
+		{
+			CompanionPlugin.SaveAll();
+			apiMsg = Loc.T("按键设置已保存 ") + DateTime.Now.ToString("HH:mm:ss");
+		}
+		if (GUILayout.Button(Loc.T("恢复默认按键"), styleBtn, GUILayout.Width(150f), GUILayout.Height(30f)))
+		{
+			capturingKeyId = null;
+			cfg.ResetKeybinds();
+			CompanionPlugin.SaveAll();
+			apiMsg = Loc.T("按键设置已恢复默认");
+		}
+		GUILayout.Label(apiMsg, styleSmall);
+		GUILayout.EndHorizontal();
+	}
+
+	private int DrawKeyRow(string id, string label, string hint, int currentCode)
+	{
+		bool isCap = capturingKeyId == id;
+		GUILayout.BeginVertical(styleBox);
+		GUILayout.BeginHorizontal();
+		GUILayout.Label(label, styleLabel, GUILayout.Width(260f));
+		GUILayout.Label(ModConfig.KeyLabel(currentCode), styleHead, GUILayout.Width(140f));
+		GUILayout.FlexibleSpace();
+		string btnText = isCap ? Loc.T("请按任意键… (Esc 取消)") : Loc.T("修改");
+		Color oldColor = GUI.color;
+		if (isCap)
+		{
+			GUI.color = new Color(0.55f, 0.9f, 1f);
+		}
+		if (GUILayout.Button(btnText, styleBtn, GUILayout.Width(180f), GUILayout.Height(28f)))
+		{
+			capturingKeyId = isCap ? null : id;
+		}
+		GUI.color = oldColor;
+		GUILayout.Space(6f);
+		if (GUILayout.Button(Loc.T("清除"), styleBtn, GUILayout.Width(72f), GUILayout.Height(28f)))
+		{
+			if (isCap)
+			{
+				capturingKeyId = null;
+			}
+			currentCode = 0;
+		}
+		GUILayout.EndHorizontal();
+		if (!string.IsNullOrEmpty(hint))
+		{
+			GUILayout.Label(hint, styleSmall);
+		}
+		GUILayout.EndVertical();
+		GUILayout.Space(4f);
+		return currentCode;
+	}
+
+	private void HandleKeyCapture()
+	{
+		if (string.IsNullOrEmpty(capturingKeyId))
+		{
+			return;
+		}
+		Event e = Event.current;
+		if (e == null || e.type != EventType.KeyDown || e.keyCode == KeyCode.None)
+		{
+			return;
+		}
+		KeyCode kc = e.keyCode;
+		if (kc == KeyCode.Escape)
+		{
+			capturingKeyId = null;
+			e.Use();
+			return;
+		}
+		if (kc == KeyCode.LeftShift || kc == KeyCode.RightShift ||
+			kc == KeyCode.LeftControl || kc == KeyCode.RightControl ||
+			kc == KeyCode.LeftAlt || kc == KeyCode.RightAlt ||
+			kc == KeyCode.LeftCommand || kc == KeyCode.RightCommand ||
+			kc == KeyCode.LeftWindows || kc == KeyCode.RightWindows)
+		{
+			return;
+		}
+		ModConfig cfg = CompanionPlugin.Cfg;
+		if (cfg != null)
+		{
+			int code = (int)kc;
+			switch (capturingKeyId)
+			{
+				case "keyChat": cfg.keyChat = code; break;
+				case "keyHistory": cfg.keyHistory = code; break;
+				case "keyPanel": cfg.keyPanel = code; break;
+				case "keyApi": cfg.keyApi = code; break;
+				case "keySettings": cfg.keySettings = code; break;
+				case "dualSwitchKey": cfg.dualSwitchKey = code; break;
+				case "keyRadial": cfg.keyRadial = code; break;
+			}
+		}
+		capturingKeyId = null;
+		e.Use();
 	}
 
 	private void DrawLanguage()

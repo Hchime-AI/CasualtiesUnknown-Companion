@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace CUCompanion;
 
@@ -247,7 +249,68 @@ public class P2BrainHub
 
 	public int dualSwitchKey = 298;
 
+	public int keyChat = 116;
+
+	public int keyHistory = 289;
+
+	public int keyApi = 291;
+
+	public int keyPanel = 288;
+
+	public int keySettings = 285;
+
+	public int keyRadial = 52;
+
 	public int dualVersion = 3;
+
+	public static bool IsKeyDown(int code)
+	{
+		if (code <= 0)
+		{
+			return false;
+		}
+		try
+		{
+			return Input.GetKeyDown((KeyCode)code);
+		}
+		catch
+		{
+			return false;
+		}
+	}
+
+	public static string KeyLabel(int code)
+	{
+		if (code <= 0)
+		{
+			return Loc.T("未绑定");
+		}
+		try
+		{
+			KeyCode kc = (KeyCode)code;
+			string s = kc.ToString();
+			if (s.StartsWith("Alpha") && s.Length == 6)
+			{
+				return s.Substring(5);
+			}
+			return s;
+		}
+		catch
+		{
+			return code.ToString();
+		}
+	}
+
+	public void ResetKeybinds()
+	{
+		keyChat = 116;
+		keyHistory = 289;
+		keyApi = 291;
+		keyPanel = 288;
+		keySettings = 285;
+		keyRadial = 52;
+		dualSwitchKey = 298;
+	}
 
 	public bool debug;
 

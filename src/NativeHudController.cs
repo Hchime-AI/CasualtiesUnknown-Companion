@@ -1034,7 +1034,8 @@ public class NativeHudController : MonoBehaviour
 				}
 			}
 		}
-		if (Input.GetKeyDown((KeyCode)289))
+		ModConfig cfg = CompanionPlugin.Cfg;
+		if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown((cfg != null) ? cfg.keyHistory : 289))
 		{
 			SetHistory(!HistoryOpen);
 		}
@@ -1046,12 +1047,12 @@ public class NativeHudController : MonoBehaviour
 				inputField.SetText(Loc.T("测试光标位置 abcdefghij 12345"));
 			}
 		}
-		if (Input.GetKeyDown((KeyCode)291))
+		if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown((cfg != null) ? cfg.keyApi : 291))
 		{
 			ToggleApi();
 		}
 		bool chatInputOpen = (Object)(object)inputGo != (Object)null && inputGo.activeSelf;
-		if (!chatInputOpen && !InputGuard.Capturing && !NativePanel.IsOpen && GUIUtility.keyboardControl == 0 && Input.GetKeyDown((KeyCode)116) && (Object)(object)CompanionHost.Instance != (Object)null && CompanionHost.Instance.HasBody)
+		if (!chatInputOpen && !InputGuard.Capturing && !NativePanel.IsOpen && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown((cfg != null) ? cfg.keyChat : 116) && (Object)(object)CompanionHost.Instance != (Object)null && CompanionHost.Instance.HasBody)
 		{
 			SetInputOpen(open: true);
 		}

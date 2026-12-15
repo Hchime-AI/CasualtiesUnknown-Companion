@@ -1,9 +1,9 @@
-# Casualties: Unknown · Companion Mod (CUCompanion) v2.2.1
+# Casualties: Unknown · Companion Mod (CUCompanion) v2.2.2
 
 A BepInEx / Harmony mod for *Casualties: Unknown* that adds a companion system, custom HUD controls, and configurable LLM dialogue support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.2.1-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
+[![Release](https://img.shields.io/badge/Release-v2.2.2-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
 
 ---
 
@@ -13,10 +13,10 @@ During early testing, an experimental survival/recovery mechanism left behind un
 
 ---
 
-## What Changed in v2.2.1
+## What Changed in v2.2.2
 
-- **Fixed `T` key conflict while typing**: Pressing `T` while typing in the chat input box (especially on English keyboard layouts) no longer closes the input window or gets blocked by `InputGuard` passthrough, and opening the input box with `T` no longer inserts a stray `t` character on the opening frame. Use `Esc` to close the chat box without sending, or `Enter` to send.
-- **Project maintenance**: Added MIT `LICENSE`, configurable `GameDir` MSBuild fallback, `CONTRIBUTING.md`, `SECURITY.md`, and issue templates.
+- **Configurable in-game keybinds**: Added a **Keybinds** sub-tab under **Mod UI** in the settings menu (`F4` by default) so all mod hotkeys (chat input, history panel, companion panel, API widget, settings menu, dual-mode switch, and P2 command radial) can be rebound with a single keypress or cleared/reset to defaults.
+- **Fixed `T` key conflict while typing** (from v2.2.1): Pressing `T` while typing in the chat input box no longer closes the window or inserts a stray `t` on open.
 
 ---
 

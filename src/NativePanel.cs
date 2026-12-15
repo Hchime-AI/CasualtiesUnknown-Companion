@@ -41,7 +41,8 @@ public class NativePanel : MonoBehaviour
 		{
 			Close();
 		}
-		if (Input.GetKeyDown((KeyCode)288))
+		int panelKey = (CompanionPlugin.Cfg != null) ? CompanionPlugin.Cfg.keyPanel : 288;
+		if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(panelKey))
 		{
 			if (open)
 			{

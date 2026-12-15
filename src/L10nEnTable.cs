@@ -1189,6 +1189,30 @@ internal static class L10nEnTable
 		d["作用：开 = 进图先控 P1Alloy；关 = 先控 P2EXX（选定的原版身体），P1Alloy 在旁边跟着。任何时候都能按切换键换过去。"] = "On = spawn controlling P1Alloy; Off = spawn controlling P2EXX. Switch anytime via F9.";
 		d["作用：决定 P2 开局有没有芯片。关掉 = 它没有脑机接口，只能靠自己的眼睛和耳朵跟着你。"] = "Determines if P2 starts with an AI chip.";
 		d["作用：右上角两列分别显示 P1Alloy（脑机接管）与 P2（原生生理）的意识、血量、疼痛、心率、体温、饥饿、体力、情绪、骨折脱臼感染。两者各自独立结算。游戏自带的左下角本体状态不受影响，它会跟着你当前操控的那一位走。"] = "Top-right columns display dual specimen vitals independently.";
+		d["【按键设置】"] = "[Keybinds]";
+		d["快捷键设置"] = "Keybind Settings";
+		d["点击「修改」后按下任意键即可重新绑定（Esc 取消，点击「清除」可禁用该快捷键）。聊天输入框打开时打字不会触发这些按键。"] = "Click Rebind and press any key to assign it (Esc cancels, Clear unbinds). Typing in chat will not trigger these hotkeys.";
+		d["打开聊天输入框"] = "Open Chat Input";
+		d["默认 T。聊天框打开后可正常输入字母 t，按 Esc 关闭、Enter 发送。"] = "Default T. Once open, typing 't' works normally; press Esc to close or Enter to send.";
+		d["切换历史对话面板"] = "Toggle History Panel";
+		d["默认 F8。"] = "Default F8.";
+		d["切换同伴信息面板"] = "Toggle Companion Panel";
+		d["默认 F7。"] = "Default F7.";
+		d["切换 API 状态小窗"] = "Toggle API Status Widget";
+		d["默认 F10。"] = "Default F10.";
+		d["打开/关闭模组设置界面"] = "Toggle Mod Settings Menu";
+		d["默认 F4（主菜单界面生效）。"] = "Default F4 (main menu).";
+		d["双人模式：切换操控角色"] = "Dual Mode: Switch Character";
+		d["默认 298（亦支持 Alt/Ctrl/Shift 组合操作）。"] = "Default 298 (also supports Alt/Ctrl/Shift modifiers).";
+		d["双人模式：P2 指令轮盘"] = "Dual Mode: P2 Command Radial";
+		d["默认 4（Alpha4）。"] = "Default 4 (Alpha4).";
+		d["按键设置已保存 "] = "Keybinds saved ";
+		d["恢复默认按键"] = "Reset Keybinds";
+		d["按键设置已恢复默认"] = "Keybinds reset to defaults";
+		d["请按任意键… (Esc 取消)"] = "Press any key... (Esc cancels)";
+		d["修改"] = "Rebind";
+		d["清除"] = "Clear";
+		d["未绑定"] = "Unbound";
 		return d;
 	}
 }
