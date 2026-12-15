@@ -1201,7 +1201,7 @@ internal static class L10nEnTable
 		d["切换 API 状态小窗"] = "Toggle API Status Widget";
 		d["默认 F10。"] = "Default F10.";
 		d["打开/关闭模组设置界面"] = "Toggle Mod Settings Menu";
-		d["默认 F4（主菜单界面生效）。"] = "Default F4 (main menu).";
+		d["默认 F4（主菜单与局内均生效）。"] = "Default F4 (works in main menu and in-game).";
 		d["双人模式：切换操控角色"] = "Dual Mode: Switch Character";
 		d["默认 298（亦支持 Alt/Ctrl/Shift 组合操作）。"] = "Default 298 (also supports Alt/Ctrl/Shift modifiers).";
 		d["双人模式：P2 指令轮盘"] = "Dual Mode: P2 Command Radial";

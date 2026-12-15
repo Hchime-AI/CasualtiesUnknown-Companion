@@ -167,6 +167,12 @@ public static class InputGuard
 		{
 			return false;
 		}
+		if (!fieldHold && SettingsEditorGui.Instance != null && SettingsEditorGui.Instance.IsOpen
+			&& CompanionPlugin.Cfg != null && CompanionPlugin.Cfg.keySettings > 0
+			&& (int)k == CompanionPlugin.Cfg.keySettings)
+		{
+			return true;
+		}
 		for (int i = 0; i < Passthrough.Length; i++)
 		{
 			if ((int)Passthrough[i] == (int)k)

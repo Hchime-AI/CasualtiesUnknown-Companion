@@ -1771,8 +1771,10 @@ public class DualMode : MonoBehaviour
 
 	private void TickKeys(ModConfig cfg)
 	{
-		//IL_000d: Unknown result type (might be due to invalid IL or missing references)
-		//IL_000e: Unknown result type (might be due to invalid IL or missing references)
+		if (InputGuard.Capturing || GUIUtility.keyboardControl != 0)
+		{
+			return;
+		}
 		int dualSwitchKey = cfg.dualSwitchKey;
 		if (dualSwitchKey <= 0)
 		{

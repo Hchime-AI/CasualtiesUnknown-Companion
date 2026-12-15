@@ -42,7 +42,7 @@ public class NativePanel : MonoBehaviour
 			Close();
 		}
 		int panelKey = (CompanionPlugin.Cfg != null) ? CompanionPlugin.Cfg.keyPanel : 288;
-		if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(panelKey))
+		if (!InputGuard.Capturing && GUIUtility.keyboardControl == 0 && (SettingsEditorGui.Instance == null || !SettingsEditorGui.Instance.IsOpen) && ModConfig.IsKeyDown(panelKey))
 		{
 			if (open)
 			{

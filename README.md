@@ -1,9 +1,9 @@
-# Casualties: Unknown · Companion Mod (CUCompanion) v2.2.2
+# Casualties: Unknown · Companion Mod (CUCompanion) v2.2.3
 
 A BepInEx / Harmony mod for *Casualties: Unknown* that adds a companion system, custom HUD controls, and configurable LLM dialogue support.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/Release-v2.2.2-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
+[![Release](https://img.shields.io/badge/Release-v2.2.3-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
 
 ---
 
@@ -13,10 +13,11 @@ During early testing, an experimental survival/recovery mechanism left behind un
 
 ---
 
-## What Changed in v2.2.2
+## What Changed in v2.2.3
 
-- **Configurable in-game keybinds**: Added a **Keybinds** sub-tab under **Mod UI** in the settings menu (`F4` by default) so all mod hotkeys (chat input, history panel, companion panel, API widget, settings menu, dual-mode switch, and P2 command radial) can be rebound with a single keypress or cleared/reset to defaults.
-- **Fixed `T` key conflict while typing** (from v2.2.1): Pressing `T` while typing in the chat input box no longer closes the window or inserts a stray `t` on open.
+- **Settings menu now works in all scenes**: Removed the main-menu-only restriction on `SettingsEditorGui`. Press `F4` (or your rebound Settings key) or `Esc` to toggle the settings window both in the main menu and in-game.
+- **Configurable in-game keybinds** (v2.2.2): Added a **Keybinds** sub-tab under **Mod UI** in the settings menu so all 7 mod hotkeys can be rebound with a single keypress, cleared, or reset to defaults.
+- **Fixed `T` key conflict while typing** (v2.2.1): Pressing `T` while typing in the chat input box no longer closes the window or inserts a stray `t` on open.
 
 ---
 

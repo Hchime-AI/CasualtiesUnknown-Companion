@@ -16,11 +16,16 @@ public class SettingsEditorGui : MonoBehaviour
 	{
 		open = true;
 		LegacyCompanionUi.CloseWindows();
+		if ((Object)(object)NativeHudController.Instance != (Object)null)
+		{
+			NativeHudController.Instance.SetInputOpen(open: false);
+		}
 	}
 
 	public void CloseMenu()
 	{
 		open = false;
+		capturingKeyId = null;
 	}
 
 	public bool IsOpen
@@ -167,47 +172,36 @@ public class SettingsEditorGui : MonoBehaviour
 
 	private void Update()
 	{
-		if (open && !InGame())
+		if (open && string.IsNullOrEmpty(capturingKeyId) && GUIUtility.keyboardControl == 0)
 		{
-			if (GUIUtility.keyboardControl == 0)
+			if (InputGuard.ConsumeEscape())
 			{
-				string inputString = Input.inputString;
-				if (!string.IsNullOrEmpty(inputString))
-				{
-					if (inputString.Contains("1"))
-					{
-						mainTab = 0;
-					}
-					else if (inputString.Contains("2"))
-					{
-						mainTab = 1;
-					}
-					else if (inputString.Contains("3"))
-					{
-						mainTab = 2;
-					}
-					else if (inputString.Contains("4"))
-					{
-						mainTab = 3;
-					}
-					else if (inputString.Contains("5"))
-					{
-						mainTab = 4;
-					}
-					else if (inputString.Contains("6"))
-					{
-						mainTab = 5;
-					}
-				}
+				CloseMenu();
+				return;
+			}
+			string inputString = Input.inputString;
+			if (!string.IsNullOrEmpty(inputString))
+			{
+				if (inputString.Contains("1")) mainTab = 0;
+				else if (inputString.Contains("2")) mainTab = 1;
+				else if (inputString.Contains("3")) mainTab = 2;
+				else if (inputString.Contains("4")) mainTab = 3;
+				else if (inputString.Contains("5")) mainTab = 4;
+				else if (inputString.Contains("6")) mainTab = 5;
+				else if (inputString.Contains("7")) mainTab = 6;
 			}
 		}
 		int settingsKey = (CompanionPlugin.Cfg != null) ? CompanionPlugin.Cfg.keySettings : 285;
-		if (string.IsNullOrEmpty(capturingKeyId) && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(settingsKey) && !InGame())
+		bool canToggle = open || (!InputGuard.Capturing && !NativePanel.IsOpen);
+		if (canToggle && string.IsNullOrEmpty(capturingKeyId) && GUIUtility.keyboardControl == 0 && ModConfig.IsKeyDown(settingsKey))
 		{
-			open = !open;
 			if (open)
 			{
-				LegacyCompanionUi.CloseWindows();
+				CloseMenu();
+			}
+			else
+			{
+				OpenMenu();
 				PlayerCamera.PlayUISound("click", 1f);
 			}
 		}
@@ -301,20 +295,13 @@ public class SettingsEditorGui : MonoBehaviour
 
 	private void DrawGui()
 	{
-		if (InGame())
-		{
-			open = false;
-			MenuBlocker.Require("settings", false);
-			MenuBlocker.Sync();
-			return;
-		}
 		InitStyles();
 		if (!open)
 		{
 			capturingKeyId = null;
 			MenuBlocker.Require("settings", false);
 			MenuBlocker.Sync();
-			if (GUI.Button(new Rect(12f, 12f, 132f, 34f), Lang.T("openMenu"), styleBtn))
+			if (!InGame() && GUI.Button(new Rect(12f, 12f, 132f, 34f), Lang.T("openMenu"), styleBtn))
 			{
 				OpenMenu();
 			}
@@ -1142,7 +1129,7 @@ public class SettingsEditorGui : MonoBehaviour
 		cfg.keyHistory = DrawKeyRow("keyHistory", Loc.T("切换历史对话面板"), Loc.T("默认 F8。"), cfg.keyHistory);
 		cfg.keyPanel = DrawKeyRow("keyPanel", Loc.T("切换同伴信息面板"), Loc.T("默认 F7。"), cfg.keyPanel);
 		cfg.keyApi = DrawKeyRow("keyApi", Loc.T("切换 API 状态小窗"), Loc.T("默认 F10。"), cfg.keyApi);
-		cfg.keySettings = DrawKeyRow("keySettings", Loc.T("打开/关闭模组设置界面"), Loc.T("默认 F4（主菜单界面生效）。"), cfg.keySettings);
+		cfg.keySettings = DrawKeyRow("keySettings", Loc.T("打开/关闭模组设置界面"), Loc.T("默认 F4（主菜单与局内均生效）。"), cfg.keySettings);
 		cfg.dualSwitchKey = DrawKeyRow("dualSwitchKey", Loc.T("双人模式：切换操控角色"), Loc.T("默认 298（亦支持 Alt/Ctrl/Shift 组合操作）。"), cfg.dualSwitchKey);
 		cfg.keyRadial = DrawKeyRow("keyRadial", Loc.T("双人模式：P2 指令轮盘"), Loc.T("默认 4（Alpha4）。"), cfg.keyRadial);
 

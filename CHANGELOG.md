@@ -2,6 +2,12 @@
 
 All notable changes to **Casualties: Unknown · Companion Mod (CUCompanion)** are documented in this file.
 
+## [2.2.3] - 2026-12-15
+
+### Changed
+- **Settings Menu Available in All Scenes**: Removed the main-menu-only (`!InGame()`) lock from `SettingsEditorGui`. Pressing the Settings hotkey (`F4` by default) now opens and closes the settings menu both in the main menu and during active gameplay, with `Esc` support and `InputGuard` passthrough for custom rebound Settings keys.
+- **Hotkey Conflict Prevention**: Added `InputGuard.Capturing` / `GUIUtility.keyboardControl` guards to `DualMode.TickKeys` and `NativePanel.Update`.
+
 ## [2.2.2] - 2026-12-15
 
 ### Added
