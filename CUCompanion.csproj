@@ -11,7 +11,7 @@
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <NoWarn>CS0169;CS0414;CS0649;CS8632</NoWarn>
 
-    <GameDir>D:\STEAM\steamapps\common\Casualties Unknown</GameDir>
+    <GameDir Condition="'$(GameDir)'==''">D:\STEAM\steamapps\common\Casualties Unknown</GameDir>
     <ManagedDir>$(GameDir)\CasualtiesUnknown_Data\Managed</ManagedDir>
     <BepCoreDir>$(GameDir)\BepInEx\core</BepCoreDir>
     <DeployDir>$(GameDir)\BepInEx\plugins\CUCompanion</DeployDir>

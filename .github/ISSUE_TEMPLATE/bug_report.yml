@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug or crash in CUCompanion
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: mod_version
+    attributes:
+      label: CUCompanion Version
+      placeholder: "v2.2.0"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the issue
+      description: What happened vs what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: BepInEx LogOutput.log
+      description: Please paste relevant lines from BepInEx/LogOutput.log (remove any API keys first).
