@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify project manifest, assets, and C# source encoding
+        run: |
+          python - <<'EOF'
+          import pathlib, xml.etree.ElementTree as ET, zipfile
+
+          root = pathlib.Path(".")
+          tree = ET.parse(root / "CUCompanion.csproj")
+          proj = tree.getroot()
+
+          for elem in proj.findall(".//EmbeddedResource"):
+              inc = elem.attrib.get("Include", "").replace("\\", "/")
+              assert inc and (root / inc).is_file(), f"Missing embedded resource: {inc}"
+
+          cs_files = list((root / "src").rglob("*.cs"))
+          assert len(cs_files) > 0, "No C# source files found"
+          for f in cs_files:
+              f.read_text(encoding="utf-8")
+
+          for rel_doc in ("LICENSE", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md"):
+              assert (root / rel_doc).is_file(), f"Missing governance file: {rel_doc}"
+
+          zips = sorted((root / "release").glob("*.zip"))
+          assert zips, "No release zip found"
+          with zipfile.ZipFile(zips[-1]) as zf:
+              assert zf.testzip() is None, f"Corrupt zip: {zips[-1]}"
+              assert any(n.endswith("CUCompanion.dll") for n in zf.namelist()), "CUCompanion.dll missing from zip"
+
+          print(f"Verified {len(cs_files)} C# files, project manifest, docs, and {zips[-1].name}.")
+          EOF

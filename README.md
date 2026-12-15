@@ -2,6 +2,7 @@
 
 A BepInEx / Harmony mod for *Casualties: Unknown* that adds a companion system, custom HUD controls, and configurable LLM dialogue support.
 
+[![CI](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/actions/workflows/ci.yml/badge.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/Release-v2.2.3-brightgreen.svg)](https://github.com/Hchime-AI/CasualtiesUnknown-Companion/releases)
 
